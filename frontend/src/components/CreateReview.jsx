@@ -53,7 +53,8 @@ const CreateReview = ({ onReviewAdded }) => {
       };
 
       // 4. Send to Backend
-      await axios.post('http://localhost:5000/api/reviews', reviewData);
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      await axios.post(`${apiUrl}/api/reviews`, reviewData);
       
       setMessage({ type: 'success', text: '¡Reseña creada con éxito!' });
       setFormData({ nombreEstablecimiento: '', direccion: '', valoracion: 0 });
