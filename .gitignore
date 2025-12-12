@@ -40,3 +40,6 @@ coverage/
 
 # Vite
 *.local
+
+# Documentation
+memoria.tex
